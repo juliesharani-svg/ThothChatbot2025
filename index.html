@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>THOTH: The Senet Chatbot</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cinzel', serif;
+      background-color: #0e0d0d;
+      background-image: radial-gradient(circle, #1a1a1a 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #f3f3f3;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #FFD700;
+      margin-bottom: 1rem;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+    }
+
+    p {
+      font-size: 1.2rem;
+      max-width: 750px;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+      color: #d0d0d0;
+      text-shadow: 1px 1px 2px #000;
+    }
+
+    .facts {
+      margin-top: 2rem;
+      max-width: 800px;
+      text-align: left;
+    }
+
+    .fact {
+      margin-bottom: 2rem;
+      background-color: rgba(255, 255, 255, 0.05);
+      padding: 1rem;
+      border-left: 4px solid #FFD700;
+      border-radius: 8px;
+    }
+
+    .fact img {
+      max-width: 100%;
+      border-radius: 10px;
+      margin-top: 0.5rem;
+    }
+
+    .videos {
+      margin-top: 2rem;
+    }
+
+    .videos iframe {
+      margin: 1rem 0;
+      max-width: 100%;
+    }
+
+    footer {
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Chatbot container styling */
+    #chatbot-container {
+      width: 100%;
+      max-width: 800px;
+      margin-top: 3rem;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+      border: 3px solid #FFD700;
+      background: #1a1a1a;
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+
+      .facts {
+        text-align: center;
+      }
+
+      iframe {
+        width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>THOTH: The Senet Chatbot</h1>
+    <!-- Time Greeting -->
+<div id="greeting" style="font-size: 1.4rem; margin: 1rem 0; font-weight: bold; color: #FFD700;"></div>
+
+<script>
+  const now = new Date();
+  const hour = now.getHours();
+  let greetingText;
+
+  if (hour >= 5 && hour < 12) {
+    greetingText = "Good Morning! 🌅";
+  } else if (hour >= 12 && hour < 17) {
+    greetingText = "Good Afternoon! ☀️";
+  } else if (hour >= 17 && hour < 21) {
+    greetingText = "Good Evening! 🌇";
+  } else {
+    greetingText = "Good Night! 🌙";
+  }
+
+  document.getElementById("greeting").textContent = greetingText;
+</script>
+  <p>Step into the ancient world of Egypt and uncover the mysteries of <strong>Senet</strong> – the game of the afterlife. Guided by Thoth, the god of wisdom, your journey awaits.</p>
+
+  <!-- Embedded Chatbot -->
+  <div id="chatbot-container">
+    <div id="myLandbot" style="width: 100%; height: 600px;"></div>
+  </div>
+
+  <!-- Interesting Facts Section -->
+  <div class="facts">
+    <div class="fact">
+      <strong>🛕 Fact 1: Oldest Known Board Game</strong>
+      <p>Senet dates back to 3100 BCE and was played by pharaohs, nobles, and commoners alike.</p>
+      <img src="Senet_board.jpg" alt="Ancient Senet Board from Egyptian Museum">
+    </div>
+
+    <div class="fact">
+      <strong>💫 Fact 2: A Journey Through the Afterlife</strong>
+      <p>Senet symbolized the soul's journey through the Duat (underworld) and into the afterlife.</p>
+      <img src="Weighing.jpg" alt="Senet board with pieces">
+    </div>
+
+    <div class="fact">
+      <strong>🎓 Fact 3: More Than Entertainment</strong>
+      <p>Senet wasn't just for fun – it had religious significance and was often buried with the dead for guidance in the afterlife.</p>
+      <img src="ANUBIS copy.jpg" alt="Senet board in the Louvre Museum">
+    </div>
+      <div class="fact">
+    <strong>📜 Fact 4: Mentioned in Texts</strong>
+    <p>Senet is referenced in ancient Egyptian texts like the Book of the Dead, indicating its importance in spiritual rites.</p>
+    <img src="Book_of_the_dead.jpg" alt="Hunefer Book Of The Dead">
+  </div>
+
+  <div class="fact">
+    <strong>🧩 Fact 5: No Surviving Rules</strong>
+    <p>Historians have pieced together how Senet might have been played by studying tomb art and surviving boards, but the original rules are lost to time.</p>
+    <img src="Lost_in_time.jpg" alt="THE ancient Egyptian board game is thought to have been used in order to communicate with the dead.">
+  </div>
+
+  <div class="fact">
+    <strong>🏺 Fact 6: Symbol of Status</strong>
+    <p>Owning a Senet board was a sign of status and intellect in ancient Egypt. Some boards were crafted from ivory and precious woods.</p>
+    <img src="Status.webp" alt="Luxury Senet board">
+  </div>
+
+  <!-- Videos -->
+  <div class="videos">
+    <h2>Explore Senet More</h2>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/3yEPPdTpEp0?si=lCuArkxejMKFtmNT" title="Senet Game Explained" frameborder="0" allowfullscreen></iframe>
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/oeLAfm1bx3U?si=7aKFOoyaTRCrKQf1" title="Senet Gameplay" frameborder="0" allowfullscreen></iframe>
+  </div>
+
+  <!-- Background Audio -->
+  <audio id="bg-audio" src="travel-through-egypt-262137 copy.mp3" loop autoplay muted></audio>
+
+  <footer>© 2025 · Created for Educational Purposes · Inspired by Ancient Egypt</footer>
+
+  <!-- Landbot Embed Script -->
+  <script SameSite="None; Secure" type="module" src="https://cdn.landbot.io/landbot-3/landbot-3.0.0.mjs"></script>
+  <script type="module">
+    const myLandbot = new Landbot.Container({
+      container: '#myLandbot',
+      configUrl: 'https://storage.googleapis.com/landbot.online/v3/H-3005752-NYOEYSW2CQTQZFO8/index.json',
+    });
+  </script>
+
+  <!-- Unmute Audio on Interaction -->
+  <script>
+    const audio = document.getElementById("bg-audio");
+    function enableAudio() {
+      audio.muted = false;
+      audio.play();
+      document.removeEventListener('click', enableAudio);
+    }
+    document.addEventListener('click', enableAudio);
+  </script>
+<!-- Sound Tip Popup -->
+<div id="sound-tip" style="
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: rgba(20, 20, 20, 0.95);
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 14px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.6);
+  z-index: 9999;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+">
+  🔊 Click anywhere to enable sound.
+</div>
+
+<script>
+  const tip = document.getElementById("sound-tip");
+
+  // Hide tip after first click on the page
+  function hideSoundTip() {
+    tip.style.opacity = 0;
+    setTimeout(() => tip.remove(), 500); 
+    window.removeEventListener("click", hideSoundTip);
+  }
+
+  window.addEventListener("click", hideSoundTip);
+</script>
+
+</body>
+</html>
